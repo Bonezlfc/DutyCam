@@ -1,0 +1,96 @@
+/*
+  DutyCam design tokens — shared by dutycam-core and dutycam-evidence.
+  Edit in dutycam-core/html/shared/, then run `node tools/sync-shared.js`.
+
+  Sizing is rem-based and the root size follows the viewport HEIGHT, so the
+  UI keeps the same proportions at 1080p, 1440p and 4K, and ultrawide
+  screens simply get more horizontal room (15px at 1080p, 20px at 1440p,
+  30px at 2160p).
+*/
+
+/*
+  NEVER put `color-scheme` on :root, html or body. FiveM shows each
+  resource's page as a frame inside its own root page; Chromium paints a
+  frame whose root colour scheme differs from the page around it with an
+  OPAQUE background, so a dark scheme on the root covers the whole game
+  view with a dark sheet. Panels carry the dark scheme instead (below), so
+  native controls (select menus, date pickers, scrollbars) are still dark.
+*/
+.dc-app > * { color-scheme: dark; }
+
+:root {
+  /* Neutrals (cool graphite) */
+  --dc-bg: #0a0c0f;
+  --dc-surface-1: #101317;
+  --dc-surface-2: #151a1f;
+  --dc-surface-3: #1b2128;
+  --dc-surface-4: #222a32;
+  --dc-border: #252d36;
+  --dc-border-strong: #34404b;
+  --dc-scrim: rgba(4, 6, 8, 0.62);
+
+  --dc-text: #e7eaee;
+  --dc-text-2: #aab3bd;
+  --dc-text-3: #77818d;
+  --dc-text-disabled: #525b66;
+
+  /* Brand */
+  --dc-accent: #f4c430;
+  --dc-accent-hover: #ffd34d;
+  --dc-accent-ink: #1b1600;
+  --dc-accent-soft: rgba(244, 196, 48, 0.12);
+  --dc-accent-line: rgba(244, 196, 48, 0.42);
+
+  /* Semantic */
+  --dc-rec: #f0443a;
+  --dc-rec-soft: rgba(240, 68, 58, 0.14);
+  --dc-success: #3ccb7f;
+  --dc-success-soft: rgba(60, 203, 127, 0.13);
+  --dc-warning: #f5a524;
+  --dc-warning-soft: rgba(245, 165, 36, 0.14);
+  --dc-danger: #f0443a;
+  --dc-danger-soft: rgba(240, 68, 58, 0.13);
+  --dc-info: #5aa9ff;
+  --dc-info-soft: rgba(90, 169, 255, 0.13);
+
+  /* Type */
+  --dc-font-ui: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  --dc-font-display: "Segoe UI Variable Display", "Segoe UI Semibold", "Segoe UI", system-ui, Arial, sans-serif;
+  --dc-font-mono: "Cascadia Mono", "Cascadia Code", Consolas, "Lucida Console", monospace;
+  --dc-text-xs: 0.75rem;
+  --dc-text-sm: 0.8125rem;
+  --dc-text-md: 0.9375rem;
+  --dc-text-lg: 1.0625rem;
+  --dc-text-xl: 1.375rem;
+  --dc-text-2xl: 1.75rem;
+
+  /* Space (4px grid at 1080p) */
+  --dc-s1: 0.25rem;
+  --dc-s2: 0.5rem;
+  --dc-s3: 0.75rem;
+  --dc-s4: 1rem;
+  --dc-s5: 1.25rem;
+  --dc-s6: 1.5rem;
+  --dc-s8: 2rem;
+  --dc-s10: 2.5rem;
+
+  --dc-radius-sm: 0.3125rem;
+  --dc-radius: 0.5rem;
+  --dc-radius-lg: 0.75rem;
+  --dc-radius-pill: 999px;
+
+  --dc-shadow-pop: 0 0.75rem 2.5rem rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.03);
+  --dc-focus: 0 0 0 2px var(--dc-bg), 0 0 0 4px var(--dc-accent);
+
+  --dc-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --dc-fast: 120ms;
+  --dc-med: 200ms;
+}
+
+html {
+  font-size: clamp(12px, 1.38889vh, 34px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --dc-fast: 0ms; --dc-med: 0ms; }
+}

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="2048" viewBox="0 0 192 192" fill="#FFFFFF">
+  <title>ALIBYTE — White and signal orange emblem</title>
+  <g transform="translate(16 8)"><g id="Alibyte-Emblem">
+      <path d="M57 0 V26 H127 L139 38 L124 53 H55 A23 23 0 0 0 32 76 V101 L7 126 L0 119 V57 Z"/>
+      <path d="M57 0 V26 H127 L139 38 L124 53 H55 A23 23 0 0 0 32 76 V101 L7 126 L0 119 V57 Z" transform="rotate(180 80 88)"/>
+      <circle cx="80" cy="88" r="24.5" fill="#FF5025"/>
+    </g></g>
+</svg>

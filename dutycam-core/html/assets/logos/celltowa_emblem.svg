@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="4096" height="4096.00000" viewBox="0 0 72.518883 72.518883" fill="#fff">
+  <title>Celltowa Solutions emblem</title>
+  <g id="Emblem" transform="translate(36.25944 36.25944) scale(.3525944)">
+    <circle r="100" fill="#fff"/>
+    <g fill="#000">
+      <path d="M61 -63 H12 C-37 -62 -80 -28 -80 12 C-80 42 -58 63 -18 63 Q-10 63 -4 61 L76 39 L-8 42 C-33 42 -49 31 -49 10 C-49 -11 -33 -31 -6 -40 Z"/>
+      <circle cx="11" cy="-14" r="8.9"/>
+      <path d="M-3.2 -28.2 A20.08 20.08 0 0 0 -3.2 .2 M25.2 -28.2 A20.08 20.08 0 0 1 25.2 .2" stroke="#000" stroke-width="5.8" fill="none"/>
+      <path d="M11 0 L27 34 H-5 Z"/>
+    </g>
+  </g>
+
+</svg>

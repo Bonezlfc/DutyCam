@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1752" height="390" viewBox="0 0 876 195" fill="white">
+  <title>ALIBYTE — white with dark outline</title>
+  <g transform="translate(13 9.5)">
+  <g stroke="#101317" stroke-width="7.2" stroke-linejoin="round"><g transform="translate(0 0)"><g>
+      <path d="M57 0 V26 H127 L139 38 L124 53 H55 A23 23 0 0 0 32 76 V101 L7 126 L0 119 V57 Z"/>
+      <path d="M57 0 V26 H127 L139 38 L124 53 H55 A23 23 0 0 0 32 76 V101 L7 126 L0 119 V57 Z" transform="rotate(180 80 88)"/>
+      <circle cx="80" cy="88" r="24.5" fill="#FF5025"/>
+    </g></g>
+    <g transform="translate(192 38)" fill-rule="evenodd">
+      <path transform="translate(0 0)" d="M0 100 L39 0 H80 L119 100 H85.5 L79.2 82 H39.8 L33.5 100 Z M48 58 H71 L59.5 24.6 Z"/>
+      <path transform="translate(126 0)" d="M0 0 H32 V71 H73 V100 H0 Z"/>
+      <path transform="translate(210 0)" d="M0 0 H32 V100 H0 Z"/>
+      <path transform="translate(254 0)" d="M0 0 H74 L89 15 V37 L79 47 L92 60 V84 L76 100 H0 Z M32 24 V37 H57 L59 35 V26 L57 24 Z M32 61 V76 H58 L60 74 V63 L58 61 Z"/>
+      <path transform="translate(342 0)" d="M0 0 H37 L60 33 L83 0 H120 L76 60 V100 H44 V60 Z"/>
+      <path transform="translate(469 0)" d="M0 0 H90 V26 H61 V100 H29 V26 H0 Z"/>
+      <path transform="translate(568 0)" d="M0 0 H78 L90 12 V25 H32 V37.5 H79 V61.5 H32 V75 H90 V88 L78 100 H0 Z"/>
+    </g></g>
+  <g transform="translate(0 0)"><g id="Alibyte-Emblem">
+      <path d="M57 0 V26 H127 L139 38 L124 53 H55 A23 23 0 0 0 32 76 V101 L7 126 L0 119 V57 Z"/>
+      <path d="M57 0 V26 H127 L139 38 L124 53 H55 A23 23 0 0 0 32 76 V101 L7 126 L0 119 V57 Z" transform="rotate(180 80 88)"/>
+      <circle cx="80" cy="88" r="24.5" fill="#FF5025"/>
+    </g></g>
+    <g id="Wordmark" transform="translate(192 38)" fill-rule="evenodd">
+      <path id="Letter-A" transform="translate(0 0)" d="M0 100 L39 0 H80 L119 100 H85.5 L79.2 82 H39.8 L33.5 100 Z M48 58 H71 L59.5 24.6 Z"/>
+      <path id="Letter-L" transform="translate(126 0)" d="M0 0 H32 V71 H73 V100 H0 Z"/>
+      <path id="Letter-I" transform="translate(210 0)" d="M0 0 H32 V100 H0 Z"/>
+      <path id="Letter-B" transform="translate(254 0)" d="M0 0 H74 L89 15 V37 L79 47 L92 60 V84 L76 100 H0 Z M32 24 V37 H57 L59 35 V26 L57 24 Z M32 61 V76 H58 L60 74 V63 L58 61 Z"/>
+      <path id="Letter-Y" transform="translate(342 0)" d="M0 0 H37 L60 33 L83 0 H120 L76 60 V100 H44 V60 Z"/>
+      <path id="Letter-T" transform="translate(469 0)" d="M0 0 H90 V26 H61 V100 H29 V26 H0 Z"/>
+      <path id="Letter-E" transform="translate(568 0)" d="M0 0 H78 L90 12 V25 H32 V37.5 H79 V61.5 H32 V75 H90 V88 L78 100 H0 Z"/>
+    </g>
+  </g>
+</svg>
