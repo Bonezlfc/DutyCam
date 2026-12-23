@@ -177,7 +177,7 @@ export class Settings {
     const st = this.state;
     const rec = st.recording && (st.recording.state === 'recording' || st.recording.state === 'stopping');
     clear(this.header).append(...[
-      h('div.st-brand', brandLogo('dutycam-wordmark-white.svg', 'DutyCam', 'st-brand__logo'), h('div.st-brand__sub', this.t('ui_title'))),
+      h('div.st-brand', brandLogo('dutycam-wordmark-white', 'DutyCam', 'st-brand__logo'), h('div.st-brand__sub', this.t('ui_title'))),
       h('div.st-header__status',
         rec ? h('span.dc-badge.dc-badge--rec', h('span.dc-dot.dc-dot--pulse'), `${this.t('ui_state_recording')} ${formatDuration(this.app.now() - st.recording.startedAt)}`)
           : st.camera.active ? h('span.dc-badge.dc-badge--ok', h('span.dc-dot'), this.t('ui_state_ready'))
@@ -399,6 +399,7 @@ export class Settings {
       tog('powerSounds', this.t('ui_power_sounds'), sounds.powerOn),
       tog('recordSounds', this.t('ui_record_sounds'), sounds.recordStart),
       tog('ownBeep', this.t('ui_own_beep'), sounds.beep),
+      tog('hearOtherCues', this.t('ui_other_cues'), null),
       tog('hearOtherBeeps', this.t('ui_other_beeps'), null));
   }
 
@@ -496,9 +497,9 @@ export class Settings {
     const row = (label, ok) => h('div.st-keyrow', h('span', label), h(`span.dc-badge${ok ? '.dc-badge--ok' : ''}`, ok ? this.t('ui_running') : this.t('ui_not_running')));
     return [
       h('div.st-about',
-        brandLogo('dutycam-primary-white.svg', `DutyCam. ${this.t('ui_about_tagline')}`, 'st-about__logo'),
+        brandLogo('dutycam-primary-white', `DutyCam. ${this.t('ui_about_tagline')}`, 'st-about__logo'),
         h('div.st-about__meta',
-          h('div.dc-faint', `${this.t('ui_about_by')} · ${this.t('ui_version')} ${this.init.version || '1.0.0'}`),
+          h('div.dc-faint', `${this.t('ui_about_by')} · ${this.t('ui_version')} ${this.init.version || '1.1.0'}`),
           this.config.branding && this.config.branding.communityName ? h('div.dc-muted', this.config.branding.communityName) : null)),
       h('div.dc-card',
         h('h3.dc-section-title', this.t('ui_integrations')),

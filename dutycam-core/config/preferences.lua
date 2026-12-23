@@ -25,6 +25,7 @@ Config.Preferences = {
     powerSounds    = { default = true, locked = false },
     recordSounds   = { default = true, locked = false },
     ownBeep        = { default = true, locked = false },   -- hear your own periodic beep
+    hearOtherCues  = { default = true, locked = false },   -- hear nearby cameras power on/off and start/stop
     hearOtherBeeps = { default = true, locked = false },   -- hear nearby officers' beeps
 
     -- Date & time

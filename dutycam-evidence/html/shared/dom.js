@@ -4,6 +4,8 @@
  * All text goes through textContent — never innerHTML with data.
  */
 
+import { BRAND_ART } from './brand-art.js';
+
 /**
  * h('div.cls#id', { attrs, on: { click }, style }, children...)
  */
@@ -141,16 +143,26 @@ export function brandMark(cls) {
 }
 
 /**
- * A DutyCam logo file from html/assets/brand/ (white versions, for the dark
- * panels). The alt text stands in for it if the file cannot load.
+ * A DutyCam logo (white versions, for the dark panels), drawn inline from
+ * brand-art.js so no image file has to reach the game. The markup is our own
+ * generated constant, never data. `label` is its accessible name, and shows
+ * as text if the drawing were ever missing.
  */
-export function brandLogo(file, alt, cls) {
-  const img = document.createElement('img');
-  img.src = `assets/brand/${file}`;
-  img.alt = alt;
-  img.draggable = false;
-  if (cls) img.className = cls;
-  return img;
+export function brandLogo(name, label, cls) {
+  const markup = BRAND_ART[name];
+  const doc = markup ? new DOMParser().parseFromString(markup, 'image/svg+xml') : null;
+  if (!doc || doc.documentElement.nodeName !== 'svg') {
+    const text = document.createElement('span');
+    text.textContent = label;
+    if (cls) text.className = cls;
+    return text;
+  }
+  const svg = document.importNode(doc.documentElement, true);
+  svg.setAttribute('role', 'img');
+  svg.setAttribute('aria-label', label);
+  svg.setAttribute('focusable', 'false');
+  if (cls) svg.setAttribute('class', cls);
+  return svg;
 }
 
 export function debounce(fn, ms) {

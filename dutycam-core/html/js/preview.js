@@ -24,7 +24,7 @@ export async function startPreview(app) {
     const dept = init.config.departments.find((d) => d.id === state.department);
     const prefs = state.prefs;
     const pick = (k) => (P[k].locked || s[k] === undefined ? P[k].default : s[k]);
-    for (const k of ['overlayVisible', 'powerSounds', 'recordSounds', 'ownBeep', 'hearOtherBeeps', 'scale', 'offsetX', 'offsetY', 'volume', 'timezone']) prefs[k] = pick(k);
+    for (const k of ['overlayVisible', 'powerSounds', 'recordSounds', 'ownBeep', 'hearOtherCues', 'hearOtherBeeps', 'scale', 'offsetX', 'offsetY', 'volume', 'timezone']) prefs[k] = pick(k);
     let profile = pick('profile');
     if (profile === 'department' || !init.config.profiles[profile]) profile = dept ? dept.defaultProfile : 'standard';
     prefs.profile = profile;

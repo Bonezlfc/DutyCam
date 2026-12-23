@@ -6,7 +6,7 @@
 │   Body camera + evidence platform for FiveM · by Bonez Workshop    │
 │   Standalone. No framework. No paid hosting. No fake footage.      │
 │                                                                    │
-└────────────────────────────────────────────────── v1.0.0 ──────────┘
+└────────────────────────────────────────────────── v1.1.0 ──────────┘
 ```
 
 DutyCam is two FiveM resources:
@@ -16,7 +16,7 @@ DutyCam is two FiveM resources:
 | **`dutycam-core`** | The body camera: duty, power, manual and automatic recording, on-screen overlay, sounds, the in-game settings app, departments, profiles, permissions and the developer API. | No. It works alone. |
 | **`dutycam-evidence`** | The evidence room: records the game view while a camera records, stores it on your server, and gives supervisors a library, a player, notes, tags, bookmarks, a chain of custody, retention and an audit log. | Yes, it needs `dutycam-core` to record. Without it, existing evidence stays browsable. |
 
-It is a ground-up rebuild of *Bonez Bodycam* and *Bonez Bodycam Evidence*. Everything they did, DutyCam does too (see the [feature inventory](manual/feature-inventory.html)), without RageUI, Fivemanage, oxmysql or any roleplay framework.
+It is a ground-up rebuild of *Bonez Bodycam* and *Bonez Bodycam Evidence*. Everything they did, DutyCam does too, without RageUI, Fivemanage, oxmysql or any roleplay framework. Coming from the old pair? [FM-11](manual/migration.html) moves you over.
 
 ---
 
@@ -70,7 +70,7 @@ Unzip the download and copy its two resource folders, `dutycam-core` and `dutyca
 ensure dutycam-core
 ensure dutycam-evidence
 
-# Who may use it (full examples: FM-03 and appendix E in the Field Manual)
+# Who may use it (full examples: FM-03 and appendix C in the Field Manual)
 add_ace group.police dutycam.use allow
 add_ace group.police dutycam.record allow
 add_ace group.police dutycam.duty allow
@@ -84,7 +84,7 @@ Then read **[FM-01 · First shift](manual/installation.html)**. It takes ten min
 
 ## The Field Manual
 
-Prefer turning pages? The whole manual also comes as a printed-style website. In the download, open **`Field Manual.html`**; in the source it lives in `docs/manual/`. Any browser, no server needed. It has search, a night shift mode, radio checks you can tick off, and it prints like a real manual.
+Prefer turning pages? The whole manual also comes as a printed-style website: open **`Field Manual.html`** in the download. Any browser, no server needed. It has search, a night shift mode, radio checks you can tick off, and it prints like a real manual.
 
 Every document follows the same beat, so you always know where to look:
 
@@ -105,14 +105,13 @@ Every document follows the same beat, so you always know where to look:
 | FM-11 | [Transfer of custody: migrating from Bonez Bodycam](manual/migration.html) | you ran the old resources |
 | FM-12 | [Case files: troubleshooting](manual/troubleshooting.html) | something is not working |
 | FM-13 | [Ride-along questions: FAQ](manual/faq.html) | you have a quick question |
-| FM-14 | [Exhibit list: what has been tested](manual/testing.html) | you want to know what is proven and what is not |
+| FM-14 | [Exhibit list: what's proven in game](manual/testing.html) | you want to know what is confirmed in game, and what to check on your first shift |
 | FM-15 | [Measured, never guessed: performance](manual/performance.html) | you want numbers |
 | FM-16 | [Threat briefing: security](manual/security.html) | you want to know how it resists abuse |
 | FM-17 | [What the lens can't see: capture limitations](manual/capture-limitations.html) | video capture fails or you want the fine print |
-| FM-18 | [Uniform code: design system](manual/design-system.html) | you are changing the interface |
-| FM-19 | [Shift change: upgrading](manual/upgrading.html) | a new version is out |
+| FM-18 | [Shift change: upgrading](manual/upgrading.html) | a new version is out |
 
-Background reading: [Architecture](manual/architecture.html) · [Feature inventory](manual/feature-inventory.html) · [Dependency report](manual/dependency-report.html) · [Changelog](manual/changelog.html)
+Appendices: [Dependency report](manual/dependency-report.html) · [Changelog](manual/changelog.html) · [Sample server.cfg](manual/server-cfg.html)
 
 ---
 
@@ -132,6 +131,6 @@ Background reading: [Architecture](manual/architecture.html) · [Feature invento
 
 ## Honest status
 
-DutyCam's server logic, storage, recording pipeline and interface are covered by automated tests and were exercised in a real browser (see [FM-14](manual/testing.html) for the exhibit list). **It has not yet passed a full live FiveM test.** Its first live shift (21 December 2026, one officer) found and fixed two bugs, a darkened game view and a server crash when a video was opened, and then worked end to end: duty, overlay, recording, upload and playback. Anything that needs a second player, plus ERS, Night Shifts, restarts and crashes, is still to be checked live. Everything that only a running game can prove (natives, NUI inside the game, capturing the actual game view, ERS and Night Shifts payloads) is listed there, so you know exactly what to check on your first shift.
+DutyCam's server logic, storage, recording pipeline and interface are covered by automated tests and were exercised in a real browser before release. **It has not yet passed a full live FiveM test.** Its first live shift (21 December 2026, one officer) found and fixed two bugs, a darkened game view and a server crash when a video was opened, and then worked end to end: duty, overlay, recording, upload and playback. A tester on a populated server reports it working. Several things that need more players, plus ERS, Night Shifts, restarts and crashes, are still to be confirmed in game. [FM-14](manual/testing.html) lists everything that only a running game can prove, with what's been confirmed so far, so you know exactly what to check on your first shift.
 
 <sub>DutyCam by Bonez Workshop. "AXON-inspired" and "Motorola-inspired" describe layouts only; no real-world trademarks or logos are included. The DutyCam logo and the bundled camera logos were drawn by Bonez Workshop: Coil and CellTowa are brand names from the GTA universe, Alibyte is an original fan-made brand. See [FM-05](manual/profiles.html#about-the-bundled-logos).</sub>

@@ -213,6 +213,9 @@ const rootSpec = {
     Beep: { type: 'object', props: {
       enabled: bool(true), intervalSeconds: int(120, 10, 3600), range: num(15, 1, 100), volume: num(0.35, 0, 1),
     } },
+    NearbySounds: { type: 'object', props: {
+      enabled: bool(true), range: num(15, 1, 100), volume: num(0.5, 0, 1),
+    } },
     Notifications: { type: 'object', props: {
       provider: str('dutycam', { enum: ['dutycam', 'native', 'event'] }),
       customEvent: str('dutycam:notify', { maxLength: 96 }),
@@ -244,7 +247,7 @@ const rootSpec = {
       offsetX: prefRange(0, -25, 25),
       offsetY: prefRange(0, -25, 25),
       volume: prefRange(70, 0, 100),
-      powerSounds: prefBool(true), recordSounds: prefBool(true), ownBeep: prefBool(true), hearOtherBeeps: prefBool(true),
+      powerSounds: prefBool(true), recordSounds: prefBool(true), ownBeep: prefBool(true), hearOtherCues: prefBool(true), hearOtherBeeps: prefBool(true),
       dateFormat: prefOptions('profile', ['profile', 'YYYY-MM-DD', 'MM/DD/YYYY', 'DD/MM/YYYY', 'DD.MM.YYYY']),
       timeFormat: prefOptions('profile', ['profile', '24h', '12h']),
       timezone: prefOptions('server', ['server', 'utc', 'local']),

@@ -84,6 +84,17 @@ Config.Beep = {
 }
 
 -- ─────────────────────────────────────────────────────────────────────────────
+--  Camera sounds for nearby players: power on/off and recording start/stop,
+--  played in the wearer's camera sounds. The wearer always hears their own
+--  (player settings: power and record sounds).
+-- ─────────────────────────────────────────────────────────────────────────────
+Config.NearbySounds = {
+    enabled = true,
+    range   = 15.0,                  -- metres
+    volume  = 0.5,                   -- 0.0 – 1.0 up close, fading with distance
+}
+
+-- ─────────────────────────────────────────────────────────────────────────────
 --  Notifications
 -- ─────────────────────────────────────────────────────────────────────────────
 Config.Notifications = {

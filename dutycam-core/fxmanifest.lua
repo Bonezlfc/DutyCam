@@ -13,7 +13,7 @@ lua54 'yes'
 name 'dutycam-core'
 author 'Bonez Workshop'
 description 'DutyCam body camera core — Record. Review. Preserve.'
-version '1.0.0'
+version '1.1.0'
 repository 'https://github.com/Bonezlfc/Bonez-Bodycam-and-Evidence'
 
 -- Public API version for other resources (exports / dutycam:v1:* events).
@@ -53,8 +53,6 @@ files {
     'html/shared/*.css',
     'html/sounds/*.wav',
     'html/sounds/custom/*',
-    'html/assets/*.svg',
-    'html/assets/brand/*.svg',
     'html/assets/logos/*',
     'html/assets/logos/custom/*',
 }

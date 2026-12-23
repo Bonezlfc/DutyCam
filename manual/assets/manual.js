@@ -2,9 +2,6 @@
  * The DutyCam Field Manual: page behaviour. No dependencies; works from
  * file:// and any static host. Every feature degrades to plain pages
  * without JavaScript.
- *
- * Source: tools/manual/manual.js (copied to docs/manual/assets/ by
- * tools/build-manual.js).
  */
 (function () {
   'use strict';

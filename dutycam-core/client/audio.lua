@@ -1,23 +1,52 @@
 --[[
     DutyCam · client/audio.lua
-    Sound cues and the periodic recording beep.
+    Sound cues, the periodic recording beep, and both of those for cameras
+    near you.
 
-    Beeps are scheduled from replicated state bags (player.state.dutycam), so
-    every client times beeps from the same server-side recording start and no
-    network traffic is needed per beep. One thread sleeps until the next due
-    beep and exits when nobody nearby is recording.
+    Everything another player's camera does reaches this client through their
+    replicated state bag (player.state.dutycam), so no event is sent per
+    sound:
+      · recStart times the beep. Every client counts from the same
+        server-side recording start. One thread sleeps until the next due beep
+        and exits when nobody nearby is recording.
+      · cues is a short numbered log of power and record sounds. Each number
+        plays once, and only while it is fresh, so a client that sees the bag
+        late (it just joined, or the player just came into range) doesn't
+        play old news.
+    Nearby sounds use the wearer's camera sounds (their profile), so you hear
+    their camera, not yours.
 ]]
 
 DC = DC or {}
 
 local recorders = {}        -- serverId -> recStart (server epoch ms)
+local bagProfile = {}       -- serverId -> profile their camera uses
+local heardCue = {}         -- serverId -> number of the last cue handled
 local beepThread = false
+
+local CUE_FRESH_MS = 4000   -- older than this, a cue is history, not a sound
+
+local function soundsOf(profileId)
+    if not DC.config or type(profileId) ~= 'string' then return nil end
+    local prof = DC.config.profiles[profileId]
+    return prof and prof.sounds or nil
+end
 
 local function profileSounds()
     local st = DC.state
-    if not st or not DC.config then return nil end
-    local prof = DC.config.profiles[st.prefs and st.prefs.profile or '']
-    return prof and prof.sounds or nil
+    return soundsOf(st and st.prefs and st.prefs.profile)
+end
+
+--- How loud another player's camera is from here, 0..1, or nil when out of range.
+local function falloffTo(serverId, range)
+    local player = GetPlayerFromServerId(serverId)
+    if player == -1 then return nil end
+    local ped = GetPlayerPed(player)
+    if ped == 0 or not DoesEntityExist(ped) then return nil end
+    local dist = #(GetEntityCoords(PlayerPedId()) - GetEntityCoords(ped))
+    if dist > range then return nil end
+    local f = 1.0 - (dist / range)
+    return f * f
 end
 
 --- Plays a named cue for the local player (powerOn, powerOff, recordStart, recordStop).
@@ -43,23 +72,16 @@ local function beepFor(serverId)
     if not prefs or not DC.config then return end
     local beepCfg = DC.config.beep
     local base = (prefs.volume or 70) / 100 * (beepCfg.volume or 0.35)
-    local myId = GetPlayerServerId(PlayerId())
-    local sounds = profileSounds()
-    local file = sounds and sounds.beep or 'standard_beep.wav'
-    if serverId == myId then
-        if prefs.ownBeep then DC.nui('sound', { file = file, volume = base }) end
+    local own = profileSounds()
+    if serverId == GetPlayerServerId(PlayerId()) then
+        if prefs.ownBeep then DC.nui('sound', { file = own and own.beep or 'standard_beep.wav', volume = base }) end
         return
     end
     if not prefs.hearOtherBeeps then return end
-    local player = GetPlayerFromServerId(serverId)
-    if player == -1 then return end
-    local ped = GetPlayerPed(player)
-    if ped == 0 or not DoesEntityExist(ped) then return end
-    local dist = #(GetEntityCoords(PlayerPedId()) - GetEntityCoords(ped))
-    local range = beepCfg.range or 15.0
-    if dist > range then return end
-    local falloff = 1.0 - (dist / range)
-    DC.nui('sound', { file = file, volume = base * falloff * falloff })
+    local falloff = falloffTo(serverId, beepCfg.range or 15.0)
+    if not falloff then return end
+    local theirs = soundsOf(bagProfile[serverId]) or own
+    DC.nui('sound', { file = theirs and theirs.beep or 'standard_beep.wav', volume = base * falloff })
 end
 
 local function nextBeepDelay()
@@ -98,16 +120,48 @@ local function ensureBeepThread()
     end)
 end
 
+--- Plays the power and record sounds another player's camera just made, if they are near.
+local function nearbyCues(serverId, value)
+    local cues = type(value) == 'table' and type(value.cues) == 'table' and value.cues or {}
+    local last = heardCue[serverId] or 0
+    local newest = 0
+    for _, c in ipairs(cues) do
+        if type(c) == 'table' and type(c.n) == 'number' and c.n > newest then newest = c.n end
+    end
+    if newest < last then last = 0 end             -- numbering restarted (dutycam-core restarted)
+    heardCue[serverId] = math.max(last, newest)
+    if newest <= last then return end
+    if serverId == GetPlayerServerId(PlayerId()) then return end   -- your own come with your state
+    local cfg = DC.config and DC.config.nearbySounds
+    local prefs = DC.state and DC.state.prefs
+    if not DC.ready or not cfg or not cfg.enabled or not prefs or not prefs.hearOtherCues then return end
+    local sounds = soundsOf(value.profile)
+    if not sounds then return end
+    local falloff = falloffTo(serverId, cfg.range or 15.0)
+    if not falloff then return end
+    local now = DC.serverNow()
+    local volume = (prefs.volume or 70) / 100 * (cfg.volume or 0.5) * falloff
+    for _, c in ipairs(cues) do
+        if type(c) == 'table' and type(c.n) == 'number' and c.n > last
+            and math.abs(now - (tonumber(c.at) or 0)) <= CUE_FRESH_MS then
+            local file = type(c.cue) == 'string' and sounds[c.cue]
+            if file then DC.nui('sound', { file = file, volume = volume }) end
+        end
+    end
+end
+
 AddStateBagChangeHandler('dutycam', nil, function(bagName, _, value)
     local player = GetPlayerFromStateBagName(bagName)
     if not player or player == 0 then return end
     local serverId = GetPlayerServerId(player)
+    bagProfile[serverId] = type(value) == 'table' and value.profile or nil
     if type(value) == 'table' and value.recording and (value.recStart or 0) > 0 then
         recorders[serverId] = value.recStart
         ensureBeepThread()
     else
         recorders[serverId] = nil
     end
+    nearbyCues(serverId, value)
 end)
 
 --- Called when the local state changes (main.lua).
@@ -116,12 +170,16 @@ function DC.audioStateChanged(st)
     local rec = st and st.recording
     if rec and (rec.state == 'recording' or rec.state == 'stopping') and rec.startedAt then
         recorders[myId] = rec.startedAt
-        ensureBeepThread()
     else
         recorders[myId] = nil
     end
+    -- Also starts beeps for cameras seen before the config arrived.
+    ensureBeepThread()
 end
 
 AddEventHandler('onPlayerDropped', function(serverId)
-    recorders[tonumber(serverId)] = nil
+    serverId = tonumber(serverId)
+    recorders[serverId] = nil
+    bagProfile[serverId] = nil
+    heardCue[serverId] = nil
 end)

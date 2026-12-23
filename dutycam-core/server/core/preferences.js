@@ -7,7 +7,7 @@
 
 const { clamp } = require('../lib/util');
 
-const SIMPLE_BOOL = ['overlayVisible', 'powerSounds', 'recordSounds', 'ownBeep', 'hearOtherBeeps'];
+const SIMPLE_BOOL = ['overlayVisible', 'powerSounds', 'recordSounds', 'ownBeep', 'hearOtherCues', 'hearOtherBeeps'];
 const RANGES = ['scale', 'offsetX', 'offsetY', 'volume'];
 const OPTIONS = ['profile', 'position', 'dateFormat', 'timeFormat', 'timezone'];
 

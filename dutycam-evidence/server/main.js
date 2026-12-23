@@ -32,7 +32,7 @@ const { importLegacy } = load('server/migrate.js');
 const { registerExports } = load('server/api.js');
 
 const RESOURCE = GetCurrentResourceName();
-const VERSION = '1.0.0';
+const VERSION = '1.1.0';
 const CORE = GetConvar('dutycam_core_resource', 'dutycam-core');
 const boot = createLogger({ name: 'dutycam-evidence', level: 'info' });
 

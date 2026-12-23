@@ -26,7 +26,7 @@ const { createNightShiftsIntegration } = load('server/integrations/nightshifts.j
 const { STATE } = load('server/core/sessions.js');
 
 const RESOURCE = GetCurrentResourceName();
-const VERSION = '1.0.0';
+const VERSION = '1.1.0';
 const boot = createLogger({ name: 'dutycam-core', level: 'info' });
 
 function readBundle() {

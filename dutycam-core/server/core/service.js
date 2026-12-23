@@ -18,6 +18,9 @@ const { formatTemplate, deepFreeze } = require('../lib/util');
 
 const SERVER_TZ = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'; } catch (e) { return 'UTC'; } })();
 const SILENT_STOPS = new Set(['max_duration', 'player_dropped', 'resource_stop']);
+// How many recent sound cues ride along in the state bag. Two can land in the
+// same moment (record stop + power off), so a short log, not just the last.
+const CUE_LOG = 4;
 
 class DutyCamCore {
   /**
@@ -128,6 +131,7 @@ class DutyCamCore {
       camera: { requireDuty: c.Camera.requireDuty, bootTimeMs: c.Camera.bootTimeMs },
       overlay: c.Overlay,
       beep: c.Beep,
+      nearbySounds: c.NearbySounds,
       notifications: c.Notifications,
       identity: { allowSelfEdit: c.Identity.allowSelfEdit, maxNameLength: c.Identity.maxNameLength, maxCallsignLength: c.Identity.maxCallsignLength, maxBadgeLength: c.Identity.maxBadgeLength },
       profiles: c.Profiles,
@@ -183,8 +187,20 @@ class DutyCamCore {
   pushState(src, cue) {
     const p = this.players.get(src);
     if (!p) return;
+    if (cue) this.noteCue(p, cue);
     if (p.ready) this.net.send(src, 'dutycam:core:state', this.clientState(p, cue));
     this.updateStateBag(p);
+  }
+
+  /**
+   * Logs a sound cue for the state bag, so players near this officer hear
+   * the camera too. Numbered, so a client plays each cue once; timed, so a
+   * client that only sees the bag later doesn't play old news.
+   */
+  noteCue(p, cue) {
+    if (!this.config.NearbySounds.enabled) return;
+    p.cueSeq = (p.cueSeq || 0) + 1;
+    p.cues = (p.cues || []).concat([{ n: p.cueSeq, cue, at: this.clock.now() }]).slice(-CUE_LOG);
   }
 
   updateStateBag(p) {
@@ -196,6 +212,7 @@ class DutyCamCore {
       recording,
       recStart: recording ? rec.startedAt : 0,
       profile: this.preferences(p).profile,
+      cues: p.cues || [],
     };
     const key = JSON.stringify(value);
     if (p.lastBag === key) return;
@@ -660,4 +677,4 @@ class DutyCamCore {
   }
 }
 
-module.exports = { DutyCamCore, SILENT_STOPS };
+module.exports = { DutyCamCore, SILENT_STOPS, CUE_LOG };

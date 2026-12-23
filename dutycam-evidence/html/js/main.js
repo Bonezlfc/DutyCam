@@ -56,7 +56,7 @@ function buildShell() {
   const me = ctx.init.me || {};
   const window_ = h('div.ev-window', { role: 'dialog', 'aria-label': t('ui_app') },
     h('aside.ev-nav',
-      h('div.ev-brand', brandMark('ev-brand__mark'), brandLogo('dutycam-evidence-room-white.svg', 'DutyCam Evidence Room', 'ev-brand__logo'),
+      h('div.ev-brand', brandMark('ev-brand__mark'), brandLogo('dutycam-evidence-room-white', 'DutyCam Evidence Room', 'ev-brand__logo'),
         ctx.init.config.communityName ? h('div.ev-brand__sub', ctx.init.config.communityName) : null),
       navList,
       h('div.ev-nav__foot', h('span.ev-nav__me', icon('user'), me.name || ''), h('span', t('ui_brand_sub')), h('span', 'Bonez Workshop'))),
