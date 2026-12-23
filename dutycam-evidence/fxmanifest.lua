@@ -14,7 +14,7 @@ name 'dutycam-evidence'
 author 'Bonez Workshop'
 description 'DutyCam evidence platform — capture, review and chain of custody'
 version '1.1.0'
-repository 'https://github.com/Bonezlfc/Bonez-Bodycam-and-Evidence'
+repository 'https://github.com/Bonezlfc/DutyCam'
 
 dutycam_api_version '1'
 

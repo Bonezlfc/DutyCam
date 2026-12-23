@@ -1721,6 +1721,7 @@ Got a SIGSEGV while executing native code.</code></pre></figure>
 <h3 id="changelog--both-resources"><span class="h-text">Both resources</span><a class="h-anchor" href="#changelog--both-resources" aria-hidden="true" tabindex="-1">#</a></h3>
 <ul>
 <li>Fixed: the DutyCam logos in the settings app and the evidence room showed blank in game. The likely cause, not confirmed on the server where it happened: they were image files in a folder that 1.0.0's manifests had only just started listing, and <code>restart</code>/<code>ensure</code> don't reread a changed manifest, so the game never received them. The logos are now built into the pages themselves, so no image file has to reach the game. The <code>html/assets/brand/</code> folders and an unused <code>files</code> line are gone, so neither can cause a <code>could not find file</code> warning at start.</li>
+<li>The <code>repository</code> line in both manifests now points to DutyCam's own home, <code>https://github.com/Bonezlfc/DutyCam</code>.</li>
 </ul>
 <h3 id="changelog--field-manual"><span class="h-text">Field Manual</span><a class="h-anchor" href="#changelog--field-manual" aria-hidden="true" tabindex="-1">#</a></h3>
 <ul>

@@ -14,7 +14,7 @@ name 'dutycam-core'
 author 'Bonez Workshop'
 description 'DutyCam body camera core — Record. Review. Preserve.'
 version '1.1.0'
-repository 'https://github.com/Bonezlfc/Bonez-Bodycam-and-Evidence'
+repository 'https://github.com/Bonezlfc/DutyCam'
 
 -- Public API version for other resources (exports / dutycam:v1:* events).
 dutycam_api_version '1'
